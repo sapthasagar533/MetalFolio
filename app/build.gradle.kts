@@ -17,6 +17,10 @@ val localProps = Properties().apply {
 }
 val goldApiKey: String = localProps.getProperty("GOLD_API_KEY")?.trim() ?: ""
 
+// Release signing: personal keystore referenced from local.properties (both git-ignored).
+// Absent properties (e.g. a fresh checkout) leave release unsigned rather than failing sync.
+val releaseStoreFile: String? = localProps.getProperty("RELEASE_STORE_FILE")?.trim()
+
 android {
     namespace = "com.sagar.metalfolio"
     compileSdk = 36
@@ -30,6 +34,17 @@ android {
         buildConfigField("String", "GOLD_API_KEY", "\"$goldApiKey\"")
     }
 
+    signingConfigs {
+        if (releaseStoreFile != null) {
+            create("release") {
+                storeFile = rootProject.file(releaseStoreFile)
+                storePassword = localProps.getProperty("RELEASE_STORE_PASSWORD")
+                keyAlias = localProps.getProperty("RELEASE_KEY_ALIAS")
+                keyPassword = localProps.getProperty("RELEASE_KEY_PASSWORD")
+            }
+        }
+    }
+
     buildTypes {
         release {
             isMinifyEnabled = false
@@ -37,6 +52,9 @@ android {
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
             )
+            if (releaseStoreFile != null) {
+                signingConfig = signingConfigs.getByName("release")
+            }
         }
     }
 
