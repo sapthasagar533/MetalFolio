@@ -5,6 +5,18 @@ and diamonds — valued in INR against live spot prices.
 
 **Offline-first. All data stays on the device. No backend, no account, no analytics.**
 
+## Download
+
+[![Latest release](https://img.shields.io/github/v/release/sapthasagar533/MetalFolio)](https://github.com/sapthasagar533/MetalFolio/releases/latest)
+
+**[⬇ Download MetalFolio-v0.1.0.apk](https://github.com/sapthasagar533/MetalFolio/releases/latest/download/MetalFolio-v0.1.0.apk)** — requires Android 8.0+
+
+1. Download the APK on your phone and open it from your file manager
+2. Allow "install from unknown sources" when prompted (the APK is self-signed,
+   not from the Play Store — this prompt is expected)
+3. Verify the download if you like: the SHA-256 checksum is listed in the
+   [release notes](https://github.com/sapthasagar533/MetalFolio/releases/latest)
+
 | Dashboard | Bucket detail | Settings |
 |---|---|---|
 | ![Dashboard](docs/screenshots/dashboard.png) | ![Bucket detail](docs/screenshots/bucket-detail.png) | ![Settings](docs/screenshots/settings.png) |
