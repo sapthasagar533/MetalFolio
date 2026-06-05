@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Compose-only app: the real theming lives in ui/theme (Material 3).
+         This style only controls the window before Compose attaches. -->
+    <style name="Theme.MetalFolio" parent="android:Theme.Material.NoActionBar" />
+</resources>

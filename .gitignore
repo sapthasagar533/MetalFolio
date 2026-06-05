@@ -1,0 +1,28 @@
+# Gradle
+.gradle/
+build/
+/captures
+
+# Local configuration - contains SDK path and the goldapi.io API key.
+# MUST never be committed.
+/local.properties
+
+# IDE
+.idea/
+*.iml
+.DS_Store
+
+# Android
+*.apk
+*.aab
+*.ap_
+*.dex
+.externalNativeBuild
+.cxx/
+
+# Logs
+*.log
+
+# Keystores (none expected in v1, defensive)
+*.jks
+*.keystore
