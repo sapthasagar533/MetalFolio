@@ -105,7 +105,7 @@ fun AppRoot() {
             startDestination = DashboardRoute,
             modifier = Modifier.padding(padding),
         ) {
-            composable<DashboardRoute> { DashboardScreen() }
+            composable<DashboardRoute> { DashboardScreen(repository = repository) }
             composable<HistoryRoute> {
                 HistoryScreen(
                     repository = repository,
