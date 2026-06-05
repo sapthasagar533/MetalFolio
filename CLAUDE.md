@@ -48,5 +48,6 @@ adb install -r app/build/outputs/apk/debug/app-debug.apk
 ## Conventions
 
 - Conventional Commits, no JIRA id: `feat(data): add portfolio calculator`
-- Commits only at phase boundaries with explicit user approval; local-only repo
+- Commits only at phase boundaries with explicit user approval
+- Remote: `github.com/sapthasagar533/MetalFolio` (since v0.1.0); push only with user approval
 - Tests: JVM-only; valuation logic must keep worked-numeric-example coverage
