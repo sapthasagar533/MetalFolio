@@ -5,6 +5,8 @@ import android.content.Context
 import androidx.room.Room
 import com.sagar.metalfolio.data.PortfolioRepository
 import com.sagar.metalfolio.data.db.AppDatabase
+import com.sagar.metalfolio.data.price.GoldApiPriceProvider
+import com.sagar.metalfolio.data.price.PriceApiFactory
 import com.sagar.metalfolio.data.price.PriceProvider
 import com.sagar.metalfolio.util.SystemTimeProvider
 
@@ -21,12 +23,15 @@ class AppContainer(context: Context) {
         "metalfolio.db",
     ).build()
 
-    // Placeholder until Phase 3 wires GoldApiPriceProvider. Failing here is
-    // safe: the repository treats it as "fetch failed, keep cache" and the
-    // app continues on cached/manual prices.
-    private val priceProvider = PriceProvider {
-        Result.failure(IllegalStateException("Price API not wired yet (Phase 3)"))
-    }
+    // BuildConfig is read only here (the DI boundary); everything below it
+    // takes plain parameters. An empty key is safe: goldapi rejects the call,
+    // the failure travels inside Result and the repository keeps cached prices.
+    private val priceProvider: PriceProvider = GoldApiPriceProvider(
+        PriceApiFactory.createService(
+            apiKey = BuildConfig.GOLD_API_KEY,
+            debugLogging = BuildConfig.DEBUG,
+        ),
+    )
 
     val repository: PortfolioRepository = PortfolioRepository(
         transactionDao = database.transactionDao(),

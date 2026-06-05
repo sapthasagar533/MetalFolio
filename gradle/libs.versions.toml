@@ -53,6 +53,8 @@ kotlinx-coroutines-android = { group = "org.jetbrains.kotlinx", name = "kotlinx-
 kotlinx-coroutines-test = { group = "org.jetbrains.kotlinx", name = "kotlinx-coroutines-test", version.ref = "coroutines" }
 
 junit = { group = "junit", name = "junit", version.ref = "junit" }
+# MockWebServer (OkHttp 5 rewrite, "mockwebserver3" coordinates) - JVM tests only
+mockwebserver3 = { group = "com.squareup.okhttp3", name = "mockwebserver3" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
