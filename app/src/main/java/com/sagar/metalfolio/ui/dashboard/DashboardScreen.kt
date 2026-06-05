@@ -1,6 +1,7 @@
 package com.sagar.metalfolio.ui.dashboard
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -65,6 +66,7 @@ private const val EPS = 1e-9
 @Composable
 fun DashboardScreen(
     repository: PortfolioRepository,
+    onOpenDetail: (Bucket) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val viewModel: DashboardViewModel = viewModel(factory = DashboardViewModel.factory(repository))
@@ -142,7 +144,7 @@ fun DashboardScreen(
                     )
                 }
                 items(active, key = { it.bucket.name }) { holding ->
-                    HoldingRow(holding, state)
+                    HoldingRow(holding, state, onClick = { onOpenDetail(holding.bucket) })
                     HorizontalDivider()
                 }
             }
@@ -293,9 +295,10 @@ private fun AllocationCard(active: List<Holding>) {
 }
 
 @Composable
-private fun HoldingRow(holding: Holding, state: DashboardUiState) {
+private fun HoldingRow(holding: Holding, state: DashboardUiState, onClick: () -> Unit) {
     val price = state.prices[holding.bucket]
     ListItem(
+        modifier = Modifier.clickable(onClick = onClick),
         headlineContent = { Text(holding.bucket.displayName) },
         supportingContent = {
             val unit = holding.bucket.unitLabel

@@ -13,6 +13,7 @@ import com.sagar.metalfolio.domain.model.Metal
 import com.sagar.metalfolio.domain.model.Transaction
 import com.sagar.metalfolio.domain.model.TxType
 import java.time.LocalDate
+import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.cancelChildren
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.advanceUntilIdle
@@ -22,6 +23,7 @@ import org.junit.Assert.assertFalse
 import org.junit.Rule
 import org.junit.Test
 
+@OptIn(ExperimentalCoroutinesApi::class)
 class HistoryViewModelTest {
 
     @get:Rule

@@ -11,6 +11,7 @@ import com.sagar.metalfolio.domain.model.GoldPurity
 import com.sagar.metalfolio.domain.model.Metal
 import com.sagar.metalfolio.domain.model.Transaction
 import com.sagar.metalfolio.domain.model.TxType
+import com.sagar.metalfolio.util.DecimalText
 import java.time.LocalDate
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -68,8 +69,9 @@ class AddEditTransactionViewModel(
                     type = tx.type,
                     metal = tx.metal,
                     purity = tx.purity,
-                    quantityText = tx.quantity.toString(),
-                    amountText = tx.amountInr.toString(),
+                    // Editable text, not Double.toString - "10", never "10.0".
+                    quantityText = DecimalText.editText(tx.quantity),
+                    amountText = DecimalText.editText(tx.amountInr),
                     date = tx.date,
                     note = tx.note.orEmpty(),
                 )

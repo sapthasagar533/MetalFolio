@@ -51,6 +51,27 @@ class AddEditTransactionViewModelTest {
     }
 
     @Test
+    fun `edit prefill trims trailing zero decimals for editing`() = runTest {
+        repository.saveTransaction(
+            Transaction(
+                id = 0,
+                metal = Metal.GOLD,
+                purity = GoldPurity.K22,
+                type = TxType.BUY,
+                quantity = 10.0,
+                amountInr = 70_000.0,
+                date = today,
+            ),
+        )
+
+        val state = vm(txId = 1).uiState.first { it.isEdit }
+
+        // Raw Double.toString would prefill "10.0" / "70000.0" - ugly to edit.
+        assertEquals("10", state.quantityText)
+        assertEquals("70000", state.amountText)
+    }
+
+    @Test
     fun `per-unit price derives live from quantity and amount`() {
         val v = vm()
         v.onQuantityChange("10")
@@ -160,8 +181,9 @@ class AddEditTransactionViewModelTest {
         assertTrue(state.isEdit)
         assertEquals(Metal.SILVER, state.metal)
         assertNull(state.purity)
-        assertEquals("500.0", state.quantityText)
-        assertEquals("45000.0", state.amountText)
+        // Prefill is editable text (DecimalText), not Double.toString.
+        assertEquals("500", state.quantityText)
+        assertEquals("45000", state.amountText)
         assertEquals(LocalDate.parse("2026-02-14"), state.date)
         assertEquals("bars", state.note)
     }

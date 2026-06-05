@@ -26,8 +26,11 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
 import com.sagar.metalfolio.MetalFolioApp
+import com.sagar.metalfolio.domain.model.Bucket
 import com.sagar.metalfolio.ui.dashboard.DashboardScreen
+import com.sagar.metalfolio.ui.detail.BucketDetailScreen
 import com.sagar.metalfolio.ui.history.HistoryScreen
+import com.sagar.metalfolio.ui.nav.BucketDetailRoute
 import com.sagar.metalfolio.ui.nav.DashboardRoute
 import com.sagar.metalfolio.ui.nav.HistoryRoute
 import com.sagar.metalfolio.ui.nav.SettingsRoute
@@ -105,19 +108,38 @@ fun AppRoot() {
             startDestination = DashboardRoute,
             modifier = Modifier.padding(padding),
         ) {
-            composable<DashboardRoute> { DashboardScreen(repository = repository) }
+            composable<DashboardRoute> {
+                DashboardScreen(
+                    repository = repository,
+                    onOpenDetail = { bucket -> navController.navigate(BucketDetailRoute(bucket.name)) },
+                )
+            }
             composable<HistoryRoute> {
                 HistoryScreen(
                     repository = repository,
                     onEditTransaction = { id -> navController.navigate(TransactionFormRoute(id)) },
                 )
             }
-            composable<SettingsRoute> { SettingsScreen() }
+            composable<SettingsRoute> {
+                SettingsScreen(
+                    repository = repository,
+                    onOpenDetail = { bucket -> navController.navigate(BucketDetailRoute(bucket.name)) },
+                )
+            }
             composable<TransactionFormRoute> { entry ->
                 val route = entry.toRoute<TransactionFormRoute>()
                 AddEditTransactionScreen(
                     repository = repository,
                     txId = route.txId,
+                    onNavigateBack = { navController.popBackStack() },
+                )
+            }
+            composable<BucketDetailRoute> { entry ->
+                val route = entry.toRoute<BucketDetailRoute>()
+                BucketDetailScreen(
+                    repository = repository,
+                    bucket = Bucket.valueOf(route.bucket),
+                    onEditTransaction = { id -> navController.navigate(TransactionFormRoute(id)) },
                     onNavigateBack = { navController.popBackStack() },
                 )
             }
